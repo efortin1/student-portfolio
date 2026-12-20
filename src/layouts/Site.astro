@@ -1,0 +1,51 @@
+---
+import '~/assets/styles/tailwind.css';
+import '~/styles/site.css';
+import Intersect from '~/components/common/Intersect.astro';
+import { profile } from '~/data/portfolio';
+import { path } from '~/utils/paths';
+const { title = 'Home' } = Astro.props;
+const nav = [{label:'Home',url:''},{label:'Portfolio',url:'portfolio'},{label:'Interests',url:'interests'},{label:'Bio',url:'bio'},{label:'GitHub',url:'git'}];
+const current = Astro.url.pathname.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={`Student portfolio of ${profile.name}`} />
+    <meta name="theme-color" content="#f8f7f2" />
+    <title>{title} | {profile.name} — Student Portfolio</title>
+    <link rel="icon" href={path('mark.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={path()} aria-label="Student portfolio home"><span class="brand-mark">✳</span><span>Student<span class="brand-light"> / Portfolio</span></span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav" aria-label="Main navigation">
+          {nav.map(item => <a href={path(item.url)} aria-current={current === path(item.url).replace(/\/$/, '') ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer"><div class="footer-inner"><span>✳ &nbsp; Student Portfolio</span><a href="#top">Back to top ↑</a></div></footer>
+    <Intersect />
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector('#main-nav');
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        nav?.classList.toggle('open', open);
+      });
+      const progress = document.querySelector<HTMLElement>('.scroll-progress');
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update); update();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+---
+import Site from '~/layouts/Site.astro';
+import ProjectGrid from '~/components/ProjectGrid.astro';
+import Button from '~/components/ui/Button.astro';
+import { profile, projects, interests } from '~/data/portfolio';
+import { path } from '~/utils/paths';
+---
+<Site>
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> STUDENT PORTFOLIO</div>
+      <h1>Hi, I’m <span>{profile.name}.</span></h1>
+      <p class="hero-intro">{profile.intro}</p>
+      <div class="hero-actions">
+        <Button variant="primary" href={path('portfolio')} text="Explore portfolio ↗" class="site-button" />
+        <a class="text-action" href={path('bio')}>Read my bio <span>→</span></a>
+      </div>
+      <div class="hero-details"><span><b>01</b> {profile.focus}</span><span><b>02</b> {profile.school}</span></div>
+    </div>
+    <aside class="profile-card" aria-label="Student profile">
+      <div class="portrait">
+        {profile.image ? <img src={path(profile.image)} alt={`Portrait of ${profile.name}`} /> :
+        <svg viewBox="0 0 320 250" role="img" aria-label="Placeholder profile illustration">
+          <defs><pattern id="portrait-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#48736a" stroke-width=".6" opacity=".3" /></pattern></defs>
+          <rect width="320" height="250" fill="url(#portrait-grid)" />
+          <g fill="none" stroke="#527b70" stroke-width="1" opacity=".65" transform="translate(160 125)">
+            {Array.from({length:8}, (_,i) => <ellipse rx={40+i*12} ry={32+i*8} transform="rotate(-30)" />)}
+          </g>
+          <circle cx="160" cy="125" r="37" fill="#225b50" />
+          <text x="160" y="134" text-anchor="middle" fill="#f9f8ef" font-size="27" font-weight="600" font-family="system-ui">{profile.initials}</text>
+          <path d="M16 26V16H26M294 16H304V26M16 224V234H26M294 234H304V224" fill="none" stroke="#527b70" stroke-width="1.5" />
+        </svg>}
+      </div>
+      <div class="profile-info"><div><h2>{profile.name}</h2><p>{profile.role} · {profile.focus}</p></div><span class="profile-dot" aria-hidden="true"></span></div>
+      <a class="resume-link" href={path(profile.resume)} download><span><b>↓</b> Download résumé</span><small>PDF</small></a>
+    </aside>
+  </section>
+  <section class="section-wrap featured" id="projects">
+    <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SELECTED WORK</div><h2>Project portfolio</h2></div>
+      <a class="section-link" href={path('portfolio')}>All projects →</a></div>
+    <ProjectGrid items={projects.slice(0,3)} />
+  </section>
+  <section class="interest-band"><div class="section-wrap">
+    <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> BEYOND THE PROJECTS</div><h2>Interests &amp; curiosity</h2></div>
+    <a class="section-link" href={path('interests')}>Explore interests →</a></div>
+    <div class="interest-grid">{interests.slice(0,3).map((item,i) => <article class="interest-item intersect-once intersect:animate-fade"><span class="index-number">0{i+1}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+  </div></section>
+</Site>

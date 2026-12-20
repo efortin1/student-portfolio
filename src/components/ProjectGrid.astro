@@ -1,0 +1,16 @@
+---
+import type { Project } from '~/data/portfolio';
+import Artwork from '~/components/Artwork.astro';
+import { path } from '~/utils/paths';
+const { items } = Astro.props as { items: Project[] };
+---
+<div class="project-grid">
+  {items.map(p => <article class="project-card intersect-once intersect:animate-fade" data-status={p.status}>
+    <a class="project-link" href={path(`portfolio/${p.slug}`)}>
+      <Artwork color={p.color} image={p.image} />
+      <div class="card-body"><div class="card-meta"><span class="status"><i></i>{p.status}</span><span>{p.year}</span></div>
+        <h3>{p.title}</h3><p>{p.summary}</p><span class="card-more">View project <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+  </article>)}
+</div>

@@ -1,0 +1,22 @@
+---
+import Site from '~/layouts/Site.astro';
+import Artwork from '~/components/Artwork.astro';
+import { projects } from '~/data/portfolio';
+import { path } from '~/utils/paths';
+export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
+const { project } = Astro.props;
+---
+<Site title={project.title}>
+  <article class="section-wrap page-section detail" id="top">
+    <a class="section-link" href={path('portfolio')}>← Back to portfolio</a>
+    <div class="eyebrow"><span class="eyebrow-line"></span> {project.status} · {project.year}</div>
+    <h1>{project.title}</h1><p class="page-intro">{project.summary}</p>
+    <Artwork color={project.color} image={project.image} />
+    <h2>About the project</h2><p>{project.description}</p>
+    <h2>Tools &amp; skills</h2><div class="tags">{project.tools.map(tool => <span>{tool}</span>)}</div>
+    <div class="detail-links">
+      {project.repository && <a class="section-link" href={project.repository}>Repository ↗</a>}
+      {project.demo && <a class="section-link" href={project.demo}>Live demo ↗</a>}
+    </div>
+  </article>
+</Site>

@@ -1,0 +1,31 @@
+---
+import Site from '~/layouts/Site.astro';
+import ProjectGrid from '~/components/ProjectGrid.astro';
+import { projects } from '~/data/portfolio';
+---
+<Site title="Portfolio">
+  <section class="section-wrap page-section" id="top">
+    <div class="eyebrow"><span class="eyebrow-line"></span> WORK COLLECTION</div>
+    <h1>Portfolio</h1><p class="page-intro">A collection of finished work, past projects, and ideas in progress.</p>
+    <div class="filters" aria-label="Filter projects">
+      {['All','Finished','In progress','Past'].map((label,i) => <button type="button" data-filter={label} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+    </div>
+    <ProjectGrid items={projects} />
+    <p class="empty-message" hidden>No projects in this category yet.</p>
+  </section>
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-status]');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      let count = 0;
+      cards.forEach(card => {
+        const show = filter === 'All' || card.dataset.status === filter;
+        card.hidden = !show; if (show) count++;
+      });
+      const empty = document.querySelector<HTMLElement>('.empty-message');
+      if (empty) empty.hidden = count > 0;
+    }));
+  </script>
+</Site>

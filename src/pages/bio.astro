@@ -1,0 +1,14 @@
+---
+import Site from '~/layouts/Site.astro';
+import { profile } from '~/data/portfolio';
+import { path } from '~/utils/paths';
+---
+<Site title="Bio">
+  <section class="section-wrap page-section detail" id="top">
+    <div class="eyebrow"><span class="eyebrow-line"></span> STUDENT PROFILE</div>
+    <h1>About me</h1><p class="page-intro">{profile.name} · {profile.role}</p>
+    <div class="bio-facts"><span>{profile.school}</span><span>{profile.focus}</span><span>{profile.location}</span></div>
+    {profile.bio.map(paragraph => <p class="bio-paragraph intersect-once intersect:animate-fade">{paragraph}</p>)}
+    <a class="section-link" href={path(profile.resume)} download>↓ Download résumé (PDF)</a>
+  </section>
+</Site>

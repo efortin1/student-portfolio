@@ -1,0 +1,15 @@
+---
+import Site from '~/layouts/Site.astro';
+import { profile, projects } from '~/data/portfolio';
+import { path } from '~/utils/paths';
+const repos = projects.filter(p => p.repository);
+---
+<Site title="GitHub">
+  <section class="section-wrap page-section detail" id="top">
+    <div class="eyebrow"><span class="eyebrow-line"></span> CODE &amp; REPOSITORIES</div>
+    <h1>GitHub</h1><p class="page-intro">Find the code behind my projects and follow my work on GitHub.</p>
+    {profile.github ? <a class="section-link" href={profile.github}>Visit my GitHub profile ↗</a> : <p class="placeholder-note">[Add your GitHub profile URL in the portfolio settings.]</p>}
+    <h2>Project repositories</h2>
+    {repos.length ? <ul class="repo-list">{repos.map(p => <li><a href={p.repository}>{p.title} ↗</a><a href={path(`portfolio/${p.slug}`)}>Project details →</a></li>)}</ul> : <p>Repository links will appear here when you add them to your projects.</p>}
+  </section>
+</Site>

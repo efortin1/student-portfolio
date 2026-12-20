@@ -1,0 +1,11 @@
+---
+import Site from '~/layouts/Site.astro';
+import { interests } from '~/data/portfolio';
+---
+<Site title="Interests">
+  <section class="section-wrap page-section" id="top">
+    <div class="eyebrow"><span class="eyebrow-line"></span> AREAS OF CURIOSITY</div>
+    <h1>Interests</h1><p class="page-intro">Topics, activities, and questions I’m excited to explore.</p>
+    <div class="interest-grid">{interests.map((item,i) => <article class="interest-item intersect-once intersect:animate-fade"><span class="index-number">0{i+1}</span><h2>{item.title}</h2><p>{item.description}</p></article>)}</div>
+  </section>
+</Site>
