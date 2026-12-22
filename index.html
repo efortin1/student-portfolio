@@ -24,7 +24,8 @@ h1{font-size:clamp(42px,6.5vw,84px);line-height:1.02;letter-spacing:-.075em;font
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:650;transition:transform .25s var(--ease),background .2s}
 .btn:hover{background:#29342c;transform:translateY(-2px)}.primary{background:var(--forest);border-color:#438a62;color:white}.primary:hover{background:var(--green)}
 .portrait{position:relative;min-height:300px;background:#26342b}.portrait img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 38%}.portrait:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#111b15dd);pointer-events:none}
-.portrait-label{position:absolute;bottom:17px;left:19px;z-index:1;color:#f2f4f3;font-size:13px;font-weight:650}
+.portrait:after{display:none}
+.portrait .photo-fallback{display:grid;place-items:center;min-height:250px;color:#b6cfbc;font-size:48px;font-weight:650}
 .section{margin-top:32px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}.section-head h2{margin-top:6px}.text-link{color:var(--accent);font-size:14px;font-weight:650}.text-link:hover{text-decoration:underline}
 .home-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.home-grid .card{padding:22px}.interest-chips,.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
 .chip{border:1px solid #38483c;background:#243128;border-radius:100px;color:#c1d4c6;padding:7px 11px;font-size:13px}
@@ -68,13 +69,21 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--dim);font-siz
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#home"><span class="mark">EF</span>Ethan Fortin</a>
+<a class="brand" href="#home" aria-label="Portfolio home"><span class="mark">EF</span>Portfolio</a>
 <nav class="navlinks" aria-label="Main navigation">
-<a href="#home" data-nav="home">Home</a><a href="#projects" data-nav="projects">Projects</a><a href="#interactive" data-nav="interactive">Interactives</a><a href="#experience" data-nav="experience">Experience</a>
+<a href="#home" data-nav="home">Home</a><a href="#projects" data-nav="projects">Projects</a><a href="#experience" data-nav="experience">Experience & Resume</a>
 </nav>
 <div class="socials"><a id="linkedin" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/efortin1" target="_blank" rel="noreferrer">GitHub ↗</a></div>
 </div></header>
-<main class="wrap" id="app" tabindex="-1"></main>
+<main class="wrap" id="app" tabindex="-1">
+ <div class="hero">
+  <section class="card intro"><h1 class="page-title">Portfolio overview</h1><p class="lede">An electrical engineering student exploring analog circuits, embedded systems, and feedback control.</p>
+  <div class="actions"><a class="btn primary" href="#projects">Explore projects →</a><a class="btn" href="resume.pdf" download>↓ Download Resume</a></div></section>
+  <div class="card portrait"><img src="profile.jpg" alt="Portrait" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='public/profile.jpg'}else{this.hidden=true;this.style.display='none';this.parentElement.innerHTML='<div class=photo-fallback>EF</div>'}"></div>
+ </div>
+ <div class="home-grid section"><section class="card"><div class="eyebrow">Background</div><h3>Engineering in practice</h3><p class="muted">B.S. Electrical Engineering at the University of Vermont, expected May 2030.</p></section><section class="card"><div class="eyebrow">Interests</div><p class="muted">Analog circuits · Embedded systems · Control systems · Simulation</p></section></div>
+ <noscript><p class="note">Enable JavaScript to open the project screens and interactive labs.</p></noscript>
+</main>
 <footer><div class="wrap">Ethan Fortin · Electrical Engineering · University of Vermont</div></footer>
 <script>
 // Replace this with your personal LinkedIn profile URL.
@@ -93,7 +102,7 @@ try{
  const stored=JSON.parse(localStorage.getItem('ef-portfolio-photos')||'{}');
  projects.forEach(p=>{if(typeof stored[p.id]==='string'&&stored[p.id].startsWith('data:image/jpeg;base64,'))photos[p.id]=stored[p.id]});
 }catch(e){}
-const resume='<a class="btn" href="'+RESUME+'" download="resume.pdf">↓ Download résumé</a>';
+const resume='<a class="btn" href="'+RESUME+'" download="resume.pdf">↓ Download Resume</a>';
 function art(id){
  if(photos[id])return '<img src="'+photos[id]+'" alt="Project photograph">';
  const s='stroke="#69b786" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"';
@@ -106,13 +115,13 @@ function art(id){
 }
 function tiles(list){return '<div class="tiles">'+list.map(p=>'<a class="card tile" href="#project/'+p.id+'"><div class="art" style="view-transition-name:art-'+p.id+'">'+art(p.id)+'</div><div class="tile-copy"><div class="tag">'+p.type+'</div><h3>'+p.name+'</h3><p>'+p.summary+'</p><div class="tile-bottom">Open project <span class="arrow">↗</span></div></div></a>').join('')+'</div>'}
 function home(){
- return '<div class="enter"><div class="hero"><section class="card intro"><div class="eyebrow"><i class="dot"></i> Electrical engineering · UVM</div><h1>Ethan Fortin.</h1><p class="lede">I’m an electrical engineering student exploring analog circuits, embedded systems, and feedback control.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects →</a>'+resume+'<a class="btn" href="https://github.com/efortin1" target="_blank" rel="noreferrer">GitHub ↗</a></div></section><div class="card portrait"><img src="'+PHOTO+'" alt="Portrait of Ethan Fortin">
+ return '<div class="enter"><div class="hero"><section class="card intro"><h1 class="page-title">Portfolio overview</h1><p class="lede">I’m an electrical engineering student exploring analog circuits, embedded systems, and feedback control.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects →</a>'+resume+'<a class="btn" href="https://github.com/efortin1" target="_blank" rel="noreferrer">GitHub ↗</a></div></section><div class="card portrait"><img src="'+PHOTO+'" alt="Portrait" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=\'public/profile.jpg\'}else{this.parentElement.innerHTML=\'&lt;div class=photo-fallback&gt;EF&lt;/div&gt;\'}"></div></div>'+
  '<div class="home-grid section"><section class="card"><div class="eyebrow">Background</div><h3 style="margin:8px 0">Engineering in practice</h3><p class="muted">B.S. Electrical Engineering at the University of Vermont, expected May 2030. My work spans circuit simulation, microcontrollers, and hands-on prototyping.</p><div class="actions"><a class="text-link" href="#experience">Experience & résumé →</a></div></section>'+
  '<section class="card"><div class="eyebrow">Interests</div><h3 style="margin:8px 0">What I’m exploring</h3><div class="interest-chips">'+['Analog circuits','Embedded systems','Control systems','Simulation','Programming'].map(t=>'<span class="chip">'+t+'</span>').join('')+'</div></section></div>'+
  '<section class="section"><div class="section-head"><div><div class="eyebrow">Selected work</div><h2>Projects</h2></div><a class="text-link" href="#projects">View all →</a></div>'+tiles(projects)+'</section></div>';
 }
 function listing(interactive){return '<div class="enter"><div class="page-head"><div class="eyebrow"><i class="dot"></i> Engineering portfolio</div><h1 class="page-title">'+(interactive?'Interactives':'Projects')+'</h1><p class="lede">'+(interactive?'Explore the live control model and analog calculator.':'Coursework, personal builds, and interactive engineering models.')+'</p></div>'+tiles(interactive?projects.filter(p=>p.id!=='plant'):projects)+'</div>'}
-function experience(){return '<div class="enter"><div class="page-head"><div class="eyebrow"><i class="dot"></i> Ethan Fortin</div><h1 class="page-title">Experience & résumé</h1><p class="lede">Education, engineering experience, and technical skills.</p><div class="actions">'+resume+'</div></div><div class="experience">'+
+function experience(){return '<div class="enter"><div class="page-head"><div class="eyebrow"><i class="dot"></i> Background</div><h1 class="page-title">Experience & Resume</h1><p class="lede">Education, engineering experience, and technical skills.</p><div class="actions">'+resume+'</div></div><div class="experience">'+
  [['University of Vermont','B.S. Electrical Engineering · Expected May 2030'],['Norwich University','Early College Program · Graduated May 2026 · Dean’s List'],['Alternative Energy Racing Organization','Student organization member · Reviewing ESP32 cooling-loop C++ logic with a senior team member.'],['Technical skills','KiCad, LTspice, ngspice, Arduino, C++, Python, electrical measurements and documentation.'],['Recognition','Patrick Family Scholar · Dean’s List recognition'],['Work experience','Nutrition and food service at Woodridge Rehab & Nursing Center. Previously a busser at Sarducci’s.']].map(([t,d])=>'<article class="card"><h3>'+t+'</h3><p class="muted">'+d+'</p></article>').join('')+'</div></div>'}
 function story(p){return '<article class="card panel"><h3>Project notes</h3>'+p.beats.map(([t,d])=>'<div class="beat"><h3>'+t+'</h3><p>'+d+'</p></div>').join('')+
  '<div class="photo-controls"><label>Choose project photo<input class="photo-input" type="file" id="project-photo" accept="image/*"></label><button class="btn" id="remove-photo">Remove photo</button><p class="note" id="photo-status" role="status">Photos are saved in this browser when storage is available.</p></div></article>'}
@@ -261,7 +270,7 @@ function render(){
  const p=route.startsWith('project/')?projects.find(x=>x.id===route.slice(8)):null;
  const apply=()=>{
   stop();stop=()=>{};current=route;
-  $('#app').innerHTML=p?detail(p):route==='projects'?listing(false):route==='interactive'?listing(true):route==='experience'?experience():home();
+  $('#app').innerHTML=p?detail(p):route==='projects'||route==='interactive'?listing(false):route==='experience'?experience():home();
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===(p?'projects':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   document.title=(p?p.name:route==='home'?'Home':route[0].toUpperCase()+route.slice(1))+' · Ethan Fortin';
   window.scrollTo({top:0,behavior:'instant'});
